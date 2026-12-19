@@ -28,3 +28,7 @@
     --color-border: var(--border);
     --color-muted: var(--muted);
 }
+
+body {
+    @apply bg-background text-foreground;
+}
