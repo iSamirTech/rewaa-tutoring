@@ -1,0 +1,40 @@
+import {useState, useEffect} from "react";
+import {useTranslation} from "react-i18next";
+import {Sun, Moon, Languages} from "lucide-react";
+
+function Header() {
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+  
+  const { t, i18n } = useTranslation();
+
+  return (
+    <header className="flex items-center justify-between p-4 border-b border-border bg-card">
+      <h1 className="text-xl font-bold text-primary">{t("app.title")}</h1>
+
+      <div className="flex items-center gap-2">
+        <button 
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={t("app.toggleTheme")} 
+            className="flex items-center justify-center h-10 w-10 rounded bg-card border border-border">
+            {theme === "dark" ? <Sun size = {18} /> : <Moon size = {18} />}
+        </button>
+        <button 
+            onClick={() => i18n.changeLanguage(i18n.language === "ar" ? "en" : "ar")} 
+            className="flex items-center gap-2 h-10 px-4 py-2 rounded bg-card border border-border">
+            <Languages size = {18} />
+            {i18n.language === "ar" ? "English" : "العربية"}
+        </button>
+      </div>
+    </header>
+  );
+}
+
+export default Header;

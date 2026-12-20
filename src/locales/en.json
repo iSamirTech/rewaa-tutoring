@@ -4,6 +4,7 @@
         "toggleTheme": "Switch Theme",
         "current": "Current",
         "light": "Light",
-        "dark": "Dark"
+        "dark": "Dark",
+        "welcome": "Welcome to Rewaa"
     }
 }
