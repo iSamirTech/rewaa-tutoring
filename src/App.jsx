@@ -26,7 +26,7 @@ function App() {
       <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="mt-4 px-4 py-2 rounded bg-card border border-border">
         {t("app.toggleTheme")}
       </button>
-      <p className="text-muted mt-2">{t("app.current")}: {theme}</p>
+      <p className="text-muted mt-2">{t("app.current")}: {t(`app.${theme}`)}</p>
 
       <button onClick={() => i18n.changeLanguage(i18n.language === "ar" ? "en" : "ar")} className="mt-4 px-4 py-2 rounded bg-card border border-border">
         {i18n.language === "ar" ? "English" : "العربية"}

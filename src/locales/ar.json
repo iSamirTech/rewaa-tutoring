@@ -2,6 +2,8 @@
     "app": {
         "title": "رواء",
         "toggleTheme": "تبديل المظهر",
-        "current": "الحالي"
+        "current": "الحالي",
+        "light": "نهاري",
+        "dark": "ليلي"
     }
 }

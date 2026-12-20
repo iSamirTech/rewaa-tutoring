@@ -2,6 +2,8 @@
     "app": {
         "title": "Rewaa",
         "toggleTheme": "Switch Theme",
-        "current": "Current"
+        "current": "Current",
+        "light": "Light",
+        "dark": "Dark"
     }
 }
