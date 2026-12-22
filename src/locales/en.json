@@ -15,5 +15,14 @@
         "lessonDetails": "Lesson details",
         "students": "Students",
         "payments": "Payments"
+    },
+
+    "login": {
+        "email": "Email",
+        "password": "Password",
+        "submit": "Sign in",
+        "loading": "Signing in...",
+        "wrong": "Wrong email or password",
+        "failed": "Something went wrong, please try again."
     }
 }
