@@ -5,7 +5,8 @@
         "current": "Current",
         "light": "Light",
         "dark": "Dark",
-        "welcome": "Welcome to Rewaa"
+        "welcome": "Welcome to Rewaa",
+        "signOut": "Sign out"
     },
 
     "pages": {

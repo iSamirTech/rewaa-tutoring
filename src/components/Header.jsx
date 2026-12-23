@@ -1,6 +1,8 @@
 import {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
-import {Sun, Moon, Languages} from "lucide-react";
+import {Sun, Moon, Languages, LogOut} from "lucide-react";
+import {useAuth} from "../context/AuthContext";
+import {supabase} from "../lib/supabaseClient";
 
 function Header() {
   const [theme, setTheme] = useState(() => {
@@ -14,13 +16,28 @@ function Header() {
     localStorage.setItem('theme', theme);
   }, [theme]);
   
-  const { t, i18n } = useTranslation();
+  const {t, i18n} = useTranslation();
+  const {profile} = useAuth();
 
   return (
     <header className="flex items-center justify-between p-4 border-b border-border bg-card">
       <h1 className="text-xl font-bold text-primary">{t("app.title")}</h1>
 
       <div className="flex items-center gap-2">
+
+        {profile && (
+          <>
+            <span className="hidden md:inline text-muted">{profile.full_name}</span>
+            <button
+              onClick={() => supabase.auth.signOut()}
+              aria-label={t("app.signOut")}
+              className="flex items-center justify-center h-10 w-10 rounded bg-card border border-border"
+            >
+              <LogOut size={18} />
+            </button>
+          </>
+        )}
+
         <button 
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={t("app.toggleTheme")} 
             className="flex items-center justify-center h-10 w-10 rounded bg-card border border-border">
