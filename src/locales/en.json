@@ -31,6 +31,11 @@
         "grade": "Grade",
         "loading": "Loading...",
         "failed": "Could not load the students.",
-        "empty": "No students yet."
+        "empty": "No students yet.",
+        "add": "Add student",
+        "name": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "saveFailed": "Could not save. Please try again."
     }
 }

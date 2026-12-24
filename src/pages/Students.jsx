@@ -2,6 +2,8 @@ import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
 import {ChevronRight} from "lucide-react";
 import {supabase} from "../lib/supabaseClient";
+import {useAuth} from "../context/AuthContext";
+import StudentForm from "../components/StudentForm";
 
 
 function Students() {
@@ -9,6 +11,13 @@ function Students() {
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
+    const {profile} = useAuth();
+    const [showForm, setShowForm] = useState(false);
+
+    function handleSaved(student) {
+        setStudents([...students, student]);
+        setShowForm(false);
+    }
 
     useEffect(() => {
         async function loadStudents() {
@@ -26,7 +35,16 @@ function Students() {
 
     return (
         <>
-            <h2 className="text-2xl font-bold mb-4">{t("pages.students")}</h2>
+            <div className="flex items-center justify-between mb-4">
+                <h2 className="text-2xl font-bold">{t("pages.students")}</h2>
+                {profile?.role === "admin" && (
+                    <button onClick={() => setShowForm(true)} className="h-9 px-3 rounded bg-primary text-background text-sm font-bold">
+                        + {t("students.add")}
+                    </button>
+                )}
+            </div>
+
+            {showForm && <StudentForm onSaved={handleSaved} onCancel={() => setShowForm(false)} />}
 
             {loading && <p>{t("students.loading")}</p>}
             {hasError && <p className="text-red-500">{t("students.failed")}</p>}
