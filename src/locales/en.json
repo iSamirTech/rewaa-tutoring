@@ -25,5 +25,12 @@
         "loading": "Signing in...",
         "wrong": "Wrong email or password",
         "failed": "Something went wrong, please try again."
+    },
+
+    "students": {
+        "grade": "Grade",
+        "loading": "Loading...",
+        "failed": "Could not load the students.",
+        "empty": "No students yet."
     }
 }
