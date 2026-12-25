@@ -1,0 +1,29 @@
+export function getMonday(date) {
+    const monday = new Date(date);
+    const daysSinceMonday = (monday.getDay() + 6) % 7;
+    monday.setDate(monday.getDate() - daysSinceMonday);
+    monday.setHours(0, 0, 0, 0);
+    return monday;
+}
+
+export function addDays(date, days) {
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() + days);
+    return newDate;
+}
+
+export function formatDay(date, language) {
+    const locale = language === "ar" ? "ar" : "en-GB";
+    return new Date(date).toLocaleDateString(locale, {weekday: "long", day: "numeric", month: "short"});
+}
+
+export function formatTime(date, language) {
+    const locale = language === "ar" ? "ar" : "en-GB";
+    return new Date(date).toLocaleTimeString(locale, {hour: "numeric", minute: "2-digit", hour12: true});
+}
+
+export function formatWeek(monday, language) {
+    const locale = language === "ar" ? "ar" : "en-GB";
+    const format = new Intl.DateTimeFormat(locale, {day: "numeric", month: "short"});
+    return format.formatRange(monday, addDays(monday, 6));
+}

@@ -21,7 +21,7 @@ function StudentForm({student, onSaved, onDeleted, onCancel}) {
             : table.insert(values);
 
         const {data, error} = await request
-            .select("id, full_name, grade")
+            .select("id, full_name, grade, enrolments(subject)")
             .single();
 
         if (error) {

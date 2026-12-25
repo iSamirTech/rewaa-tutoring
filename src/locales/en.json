@@ -39,5 +39,45 @@
         "saveFailed": "Could not save. Please try again.",
         "delete": "Delete",
         "confirmDelete": "Delete this student and all their lessons?"
-    }
+    },
+
+    "subjects": {
+        "maths": "Maths",
+        "english": "English",
+        "physics": "Physics",
+        "programming": "Programming",
+        "arabic": "Arabic"
+    },
+
+    "enrolments": {
+        "title": "Subjects and prices",
+        "subject": "Subject",
+        "teacher": "Teacher",
+        "choose": "Choose a teacher",
+        "price": "Price per hour ($)",
+        "add": "Add subject",
+        "failed": "Something went wrong. Please try again.",
+        "confirmDelete": "Remove this subject and its lessons?"
+    },
+
+    "lessons": {
+        "add": "Add lesson",
+        "empty": "No lessons this week.",
+        "previousWeek": "Previous week",
+        "nextWeek": "Next week",
+        "student": "Student and subject",
+        "choose": "Choose a student",
+        "date": "Date",
+        "from": "From",
+        "to": "To",
+        "place": "Place",
+        "home": "Home",
+        "online": "Online",
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "postponed": "Postponed",
+        "wrongTime": "The end time must be after the start time.",
+        "busy": "The student or teacher already has a lesson at this time.",
+        "failed": "Something went wrong. Please try again."
+}
 }

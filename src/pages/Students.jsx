@@ -4,6 +4,7 @@ import {ChevronRight} from "lucide-react";
 import {supabase} from "../lib/supabaseClient";
 import {useAuth} from "../context/AuthContext";
 import StudentForm from "../components/StudentForm";
+import Enrolments from "../components/Enrolments";
 
 
 function Students() {
@@ -32,11 +33,15 @@ function Students() {
         setShowForm(false);
     }
 
+    function handleEnrolments(enrolments) {
+        setStudents(students.map((student) => student.id === selected.id ? {...student, enrolments} : student));
+    }
+
     useEffect(() => {
         async function loadStudents() {
             const {data, error} = await supabase
                 .from("students")
-                .select("id, full_name, grade")
+                .select("id, full_name, grade, enrolments(subject)")
                 .order("full_name");
             
             if (error) setHasError(true);
@@ -66,7 +71,9 @@ function Students() {
                     onCancel={() => setShowForm(false)}
                 />
             )}
-
+            {showForm && selected && (
+                <Enrolments studentId={selected.id} onChange={handleEnrolments} />
+            )}
             {loading && <p>{t("students.loading")}</p>}
             {hasError && <p className="text-red-500">{t("students.failed")}</p>}
             {!loading && !hasError && students.length === 0 && <p>{t("students.empty")}</p>}
@@ -84,7 +91,10 @@ function Students() {
                             </span>
                             <div className="flex-1">
                                 <p className="font-bold">{student.full_name}</p>
-                                <p className="text-sm text-muted">{t("students.grade")} {student.grade}</p>
+                                <p className="text-sm text-muted">
+                                    {t("students.grade")} {student.grade}
+                                    {student.enrolments.map((enrolment) => " · " + t("subjects." + enrolment.subject))}
+                                </p>
                             </div>
                             {isAdmin && <ChevronRight size={20} className="rtl:rotate-180" />}
                         </button>
