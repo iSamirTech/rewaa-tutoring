@@ -13,9 +13,22 @@ function Students() {
     const [hasError, setHasError] = useState(false);
     const {profile} = useAuth();
     const [showForm, setShowForm] = useState(false);
+    const [selected, setSelected] = useState(null);
+    const isAdmin = profile?.role === "admin";
 
-    function handleSaved(student) {
-        setStudents([...students, student]);
+    function openForm(student) {
+        setSelected(student);
+        setShowForm(true);
+    }
+
+    function handleSaved(saved) {
+        if (selected) setStudents(students.map((student) => student.id === saved.id ? saved : student));
+        else setStudents([...students, saved]);
+        setShowForm(false);
+    }
+
+    function handleDeleted(id) {
+        setStudents(students.filter((student) => student.id !== id));
         setShowForm(false);
     }
 
@@ -37,14 +50,22 @@ function Students() {
         <>
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-bold">{t("pages.students")}</h2>
-                {profile?.role === "admin" && (
-                    <button onClick={() => setShowForm(true)} className="h-9 px-3 rounded bg-primary text-background text-sm font-bold">
+                {isAdmin && (
+                    <button onClick={() => openForm(null)} className="h-9 px-3 rounded bg-primary text-background text-sm font-bold">
                         + {t("students.add")}
                     </button>
                 )}
             </div>
 
-            {showForm && <StudentForm onSaved={handleSaved} onCancel={() => setShowForm(false)} />}
+            {showForm && (
+                <StudentForm
+                    key={selected?.id ?? "new"}
+                    student={selected}
+                    onSaved={handleSaved}
+                    onDeleted={handleDeleted}
+                    onCancel={() => setShowForm(false)}
+                />
+            )}
 
             {loading && <p>{t("students.loading")}</p>}
             {hasError && <p className="text-red-500">{t("students.failed")}</p>}
@@ -52,15 +73,21 @@ function Students() {
 
             <ul className="space-y-3">
                 {students.map((student) => (
-                    <li key={student.id} className="flex items-center gap-3 p-4 rounded-lg bg-card border border-border">
-                        <span className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-background font-bold">
-                            {student.full_name[0]}
-                        </span>
-                        <div className="flex-1">
-                            <p className="font-bold">{student.full_name}</p>
-                            <p className="text-sm text-muted">{t("students.grade")} {student.grade}</p>
-                        </div>
-                        <ChevronRight size={20} className="rtl:rotate-180" />
+                    <li key={student.id}>
+                        <button
+                            disabled={!isAdmin}
+                            onClick={() => openForm(student)}
+                            className="w-full flex items-center gap-3 p-4 rounded-lg bg-card border border-border text-start"
+                        >
+                            <span className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-background font-bold">
+                                {student.full_name[0]}
+                            </span>
+                            <div className="flex-1">
+                                <p className="font-bold">{student.full_name}</p>
+                                <p className="text-sm text-muted">{t("students.grade")} {student.grade}</p>
+                            </div>
+                            {isAdmin && <ChevronRight size={20} className="rtl:rotate-180" />}
+                        </button>
                     </li>
                 ))}
             </ul>

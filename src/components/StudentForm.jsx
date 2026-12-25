@@ -4,19 +4,23 @@ import {supabase} from "../lib/supabaseClient";
 
 const inputClass = "w-full h-11 px-3 rounded bg-background border border-border";
 
-function StudentForm({onSaved, onCancel}) {
+function StudentForm({student, onSaved, onDeleted, onCancel}) {
     const {t} = useTranslation();
-    const [fullName, setFullName] = useState("");
-    const [grade, setGrade] = useState("");
+    const [fullName, setFullName] = useState(student?.full_name ?? "");
+    const [grade, setGrade] = useState(student?.grade ?? "");
     const [hasError, setHasError] = useState(false);
 
     async function handleSubmit(event) {
         event.preventDefault();
         setHasError(false);
 
-        const {data, error} = await supabase
-            .from("students")
-            .insert({full_name: fullName, grade: Number(grade)})
+        const values = {full_name: fullName, grade: Number(grade)};
+        const table = supabase.from("students");
+        const request = student
+            ? table.update(values).eq("id", student.id)
+            : table.insert(values);
+
+        const {data, error} = await request
             .select("id, full_name, grade")
             .single();
 
@@ -25,6 +29,22 @@ function StudentForm({onSaved, onCancel}) {
             return;
         }
         onSaved(data);
+    }
+
+    async function handleDelete() {
+        if (!window.confirm(t("students.confirmDelete"))) return;
+        setHasError(false);
+
+        const {error} = await supabase
+            .from("students")
+            .delete()
+            .eq("id", student.id);
+
+        if (error) {
+            setHasError(true);
+            return
+        } 
+        onDeleted(student.id);
     }
 
     return (
@@ -43,7 +63,7 @@ function StudentForm({onSaved, onCancel}) {
                     className={inputClass} />
             </div>
 
-            {hasError && <p role="alert" className="text-red-500">{t("students.saveFailed")}"</p>}
+            {hasError && <p role="alert" className="text-red-500">{t("students.saveFailed")}</p>}
 
             <div className="flex gap-2">
                 <button type="submit" className="h-10 px-4 rounded bg-primary text-background font-bold">
@@ -52,6 +72,11 @@ function StudentForm({onSaved, onCancel}) {
                 <button type="button" onClick={onCancel} className="h-10 px-4 rounded border border-border">
                     {t("students.cancel")}
                 </button>
+                {student && (
+                    <button type="button" onClick={handleDelete} className="h-10 px-4 ms-auto rounded bg-red-500/10 text-red-500 font-bold">
+                        {t("students.delete")}
+                    </button>
+                )}
             </div>
         </form>
     );

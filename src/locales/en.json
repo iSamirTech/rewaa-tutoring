@@ -36,6 +36,8 @@
         "name": "Name",
         "save": "Save",
         "cancel": "Cancel",
-        "saveFailed": "Could not save. Please try again."
+        "saveFailed": "Could not save. Please try again.",
+        "delete": "Delete",
+        "confirmDelete": "Delete this student and all their lessons?"
     }
 }
