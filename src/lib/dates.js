@@ -27,3 +27,8 @@ export function formatWeek(monday, language) {
     const format = new Intl.DateTimeFormat(locale, {day: "numeric", month: "short"});
     return format.formatRange(monday, addDays(monday, 6));
 }
+
+export function isMoreThanOneDayAway(date) {
+    const oneDay = 24 * 60 * 60 * 1000;
+    return new Date(date) - new Date() > oneDay;
+}

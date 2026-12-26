@@ -1,15 +1,18 @@
 import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
-import {Link, useParams} from "react-router-dom";
+import {Link, useParams, useNavigate} from "react-router-dom";
 import {supabase} from "../lib/supabaseClient";
-import {formatDay, formatTime} from "../lib/dates";
+import {formatDay, formatTime, isMoreThanOneDayAway} from "../lib/dates";
 import {ArrowLeft} from "lucide-react";
+import {useAuth} from "../context/AuthContext";
 
 const columns = "id, starts_at, ends_at, location, status, enrolments(subject, students(full_name), profiles(full_name))";
 
 function LessonDetails() {
     const {t, i18n} = useTranslation();
     const {id} = useParams();
+    const navigate = useNavigate();
+    const {profile} = useAuth();
     const [lesson, setLesson] = useState(null);
     const [hasError, setHasError] = useState(false);
 
@@ -27,8 +30,35 @@ function LessonDetails() {
         loadLesson();
     }, [id]);
 
+    async function handlePostpone() {
+        const {data, error} = await supabase
+            .from("lessons")
+            .update({status: "postponed"})
+            .eq("id", id)
+            .select(columns)
+            .single();
+
+        if (error) setHasError(true);
+        else setLesson(data);
+    }
+
+    async function handleDelete() {
+        if (!window.confirm(t("lessons.confirmDelete"))) return;
+
+        const {error} = await supabase
+            .from("lessons")
+            .delete()
+            .eq("id", id);
+
+        if (error) setHasError(true);
+        else navigate("/timetable");
+    }
+
     if (hasError) return <p className="text-red-500">{t("lessons.failed")}</p>;
     if (!lesson) return <p>{t("students.loading")}</p>;
+
+    const isStaff = profile?.role === "admin" || profile?.role === "teacher";
+    const canChange = isStaff && lesson.status === "scheduled" && isMoreThanOneDayAway(lesson.starts_at);
 
     return (
         <>
@@ -48,6 +78,17 @@ function LessonDetails() {
                 </div>
                 <span className="px-3 py-1 rounded-full bg-border text-xs">{t("lessons." + lesson.status)}</span>
             </div>
+
+            {canChange && (
+                <div className="flex gap-2 mb-6">
+                    <button onClick={handlePostpone} className="flex-1 h-11 rounded bg-primary text-background font-bold">
+                        {t("lessons.postpone")}
+                    </button>
+                    <button onClick={handleDelete} className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold">
+                        {t("students.delete")}
+                    </button>
+                </div>
+            )}
         </>
     );
 }
