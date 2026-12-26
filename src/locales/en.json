@@ -78,6 +78,7 @@
         "postponed": "Postponed",
         "wrongTime": "The end time must be after the start time.",
         "busy": "The student or teacher already has a lesson at this time.",
-        "failed": "Something went wrong. Please try again."
-}
+        "failed": "Something went wrong. Please try again.",
+        "back": "Back to timetable"
+    }
 }
