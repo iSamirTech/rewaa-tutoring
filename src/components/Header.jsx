@@ -3,6 +3,7 @@ import {useTranslation} from "react-i18next";
 import {Sun, Moon, Languages, LogOut} from "lucide-react";
 import {useAuth} from "../context/AuthContext";
 import {supabase} from "../lib/supabaseClient";
+import logo from "../assets/logo.png";
 
 function Header() {
   const [theme, setTheme] = useState(() => {
@@ -21,7 +22,7 @@ function Header() {
 
   return (
     <header className="flex items-center justify-between p-4 border-b border-border bg-card">
-      <h1 className="text-xl font-bold text-primary">{t("app.title")}</h1>
+            <h1><img src={logo} alt={t("app.title")} className="h-9 w-auto dark:brightness-0 dark:invert" /></h1>
 
       <div className="flex items-center gap-2">
 
