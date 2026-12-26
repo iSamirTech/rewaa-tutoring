@@ -1,17 +1,18 @@
 import {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {supabase} from "../lib/supabaseClient";
+import {toInputDate, toInputTime} from "../lib/dates";
 
 const inputClass = "w-full h-11 px-3 rounded bg-background border border-border";
 
-function LessonForm({onSaved, onCancel}) {
+function LessonForm({lesson, onSaved, onCancel}) {
     const {t} = useTranslation();
     const [enrolments, setEnrolments] = useState([]);
-    const [enrolmentId, setEnrolmentId] = useState("");
-    const [date, setDate] = useState("");
-    const [startTime, setStartTime] = useState("16:00");
-    const [endTime, setEndTime] = useState("17:00");
-    const [location, setLocation] = useState("home");
+    const [enrolmentId, setEnrolmentId] = useState(lesson?.enrolment_id ?? "");
+    const [date, setDate] = useState(lesson ? toInputDate(lesson.starts_at) : "");
+    const [startTime, setStartTime] = useState(lesson ? toInputTime(lesson.starts_at) : "16:00");
+    const [endTime, setEndTime] = useState(lesson ? toInputTime(lesson.ends_at) : "17:00");
+    const [location, setLocation] = useState(lesson?.location ?? "home");
     const [errorKey, setErrorKey] = useState("");
 
     useEffect(() => {
@@ -42,6 +43,7 @@ function LessonForm({onSaved, onCancel}) {
         const {data: sameTime, error: checkError} = await supabase
             .from("lessons")
             .select("id, enrolments(student_id, teacher_id)")
+            .neq("id", lesson?.id ?? 0)
             .neq("status", "postponed")
             .lt("starts_at", endsAt.toISOString())
             .gt("ends_at", startsAt.toISOString());
@@ -62,13 +64,17 @@ function LessonForm({onSaved, onCancel}) {
             return;
         }
 
-        const {error} = await supabase.from("lessons").insert({
+        const values = {
             enrolment_id: chosen.id,
             starts_at: startsAt.toISOString(),
             ends_at: endsAt.toISOString(),
             location: location,
             status: "scheduled"
-        });
+        };
+        const table = supabase.from("lessons");
+        const {error} = lesson
+            ? await table.update(values).eq("id", lesson.id)
+            : await table.insert(values);
 
         if (error) {
             setErrorKey("lessons.failed");
@@ -82,7 +88,7 @@ function LessonForm({onSaved, onCancel}) {
         <form onSubmit={handleSubmit} className="space-y-3 p-4 mb-4 rounded-lg bg-card border border-border">
             <div>
                 <label htmlFor="enrolment">{t("lessons.student")}</label>
-                <select id="enrolment" required value={enrolmentId}
+                <select id="enrolment" required disabled={Boolean(lesson)} value={enrolmentId}
                     onChange={(event) => setEnrolmentId(event.target.value)}
                     className={inputClass}>
                     <option value="">{t("lessons.choose")}</option>

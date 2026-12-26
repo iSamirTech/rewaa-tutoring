@@ -32,3 +32,11 @@ export function isMoreThanOneDayAway(date) {
     const oneDay = 24 * 60 * 60 * 1000;
     return new Date(date) - new Date() > oneDay;
 }
+
+export function toInputDate(date) {
+    return new Date(date).toLocaleDateString("sv-SE");
+}
+
+export function toInputTime(date) {
+    return new Date(date).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"});
+}

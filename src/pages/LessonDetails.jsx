@@ -5,8 +5,9 @@ import {supabase} from "../lib/supabaseClient";
 import {formatDay, formatTime, isMoreThanOneDayAway} from "../lib/dates";
 import {ArrowLeft} from "lucide-react";
 import {useAuth} from "../context/AuthContext";
+import LessonForm from "../components/LessonForm";
 
-const columns = "id, starts_at, ends_at, location, status, enrolments(subject, students(full_name), profiles(full_name))";
+const columns = "id, enrolment_id, starts_at, ends_at, location, status, enrolments(subject, students(full_name), profiles(full_name))";
 
 function LessonDetails() {
     const {t, i18n} = useTranslation();
@@ -15,6 +16,8 @@ function LessonDetails() {
     const {profile} = useAuth();
     const [lesson, setLesson] = useState(null);
     const [hasError, setHasError] = useState(false);
+    const [showForm, setShowForm] = useState(false);
+    const [version, setVersion] = useState(0);
 
     useEffect(() => {
         async function loadLesson() {
@@ -28,7 +31,12 @@ function LessonDetails() {
             else setLesson(data);
         }
         loadLesson();
-    }, [id]);
+    }, [id, version]);
+
+    function handleSaved() {
+        setShowForm(false);
+        setVersion(version + 1);
+    }
 
     async function handlePostpone() {
         const {data, error} = await supabase
@@ -59,6 +67,7 @@ function LessonDetails() {
 
     const isStaff = profile?.role === "admin" || profile?.role === "teacher";
     const canChange = isStaff && lesson.status === "scheduled" && isMoreThanOneDayAway(lesson.starts_at);
+    const canMove = isStaff && (canChange || lesson.status === "postponed");
 
     return (
         <>
@@ -78,6 +87,14 @@ function LessonDetails() {
                 </div>
                 <span className="px-3 py-1 rounded-full bg-border text-xs">{t("lessons." + lesson.status)}</span>
             </div>
+
+            {canMove && !showForm && (
+                <button onClick={() => setShowForm(true)} className="w-full h-11 mb-2 rounded border border-border font-bold">
+                    {t("lessons.changeTime")}
+                </button>
+            )}
+
+            {showForm && <LessonForm lesson={lesson} onSaved={handleSaved} onCancel={() => setShowForm(false)} />}
 
             {canChange && (
                 <div className="flex gap-2 mb-6">

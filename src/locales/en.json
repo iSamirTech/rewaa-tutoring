@@ -81,6 +81,7 @@
         "failed": "Something went wrong. Please try again.",
         "back": "Back to timetable",
         "postpone": "Postpone",
-        "confirmDelete": "Delete this lesson?"
+        "confirmDelete": "Delete this lesson?",
+        "changeTime": "Change time"
     }
 }
