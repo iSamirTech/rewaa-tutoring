@@ -83,5 +83,20 @@
         "postpone": "Postpone",
         "confirmDelete": "Delete this lesson?",
         "changeTime": "Change time"
+    },
+
+    "record": {
+        "title": "Lesson record",
+        "attendance": "Attendance",
+        "on_time": "On time",
+        "late": "Late",
+        "topic": "Topic",
+        "homework": "Homework",
+        "done": "Done (checked next lesson)",
+        "overdue": "Overdue",
+        "notes": "Notes",
+        "saved": "Saved.",
+        "delete": "Delete record",
+        "confirmDelete": "Delete this lesson record?"
     }
 }

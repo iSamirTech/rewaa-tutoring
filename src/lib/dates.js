@@ -40,3 +40,12 @@ export function toInputDate(date) {
 export function toInputTime(date) {
     return new Date(date).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"});
 }
+
+export function hasStarted(date) {
+    return new Date(date) <= new Date();
+}
+
+export function isMoreThanOneWeekAgo(date) {
+    const oneWeek = 7 * 24 * 60 * 60 * 1000;
+    return new Date() - new Date(date) > oneWeek;
+}

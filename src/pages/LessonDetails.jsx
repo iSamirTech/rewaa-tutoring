@@ -2,10 +2,11 @@ import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
 import {Link, useParams, useNavigate} from "react-router-dom";
 import {supabase} from "../lib/supabaseClient";
-import {formatDay, formatTime, isMoreThanOneDayAway} from "../lib/dates";
+import {formatDay, formatTime, isMoreThanOneDayAway, hasStarted} from "../lib/dates";
 import {ArrowLeft} from "lucide-react";
 import {useAuth} from "../context/AuthContext";
 import LessonForm from "../components/LessonForm";
+import LessonRecord from "../components/LessonRecord";
 
 const columns = "id, enrolment_id, starts_at, ends_at, location, status, enrolments(subject, students(full_name), profiles(full_name))";
 
@@ -68,6 +69,7 @@ function LessonDetails() {
     const isStaff = profile?.role === "admin" || profile?.role === "teacher";
     const canChange = isStaff && lesson.status === "scheduled" && isMoreThanOneDayAway(lesson.starts_at);
     const canMove = isStaff && (canChange || lesson.status === "postponed");
+    const canRecord = isStaff && lesson.status !== "postponed" && hasStarted(lesson.starts_at);
 
     return (
         <>
@@ -106,6 +108,8 @@ function LessonDetails() {
                     </button>
                 </div>
             )}
+
+            {canRecord && <LessonRecord lesson={lesson} onSaved={handleSaved} />}
         </>
     );
 }
