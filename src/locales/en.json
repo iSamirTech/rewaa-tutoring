@@ -113,6 +113,12 @@
         "partial": "Partial",
         "unpaid": "Unpaid",
         "empty": "No completed lessons this month.",
-        "rule": "Owed = hours of completed lessons × hourly price"
+        "rule": "Owed = hours of completed lessons × hourly price",
+        "add": "Record payment",
+        "choose": "Choose a parent",
+        "amount": "Amount ($)",
+        "paidOn": "Paid on",
+        "note": "Note",
+        "confirmDelete": "Delete this payment?"
     }
 }

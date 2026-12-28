@@ -2,8 +2,9 @@ import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
 import {ChevronLeft, ChevronRight} from "lucide-react";
 import {supabase} from "../lib/supabaseClient";
-import {getMonthStart, formatMonth, toInputDate} from "../lib/dates";
+import {getMonthStart, formatMonth, formatDay, toInputDate} from "../lib/dates";
 import {getHours, getOwed, getPaid, getStatus} from "../lib/payments";
+import PaymentForm from "../components/PaymentForm";
 
 const lessonColumns = "id, starts_at, ends_at, enrolments(hourly_price, students(full_name, parent_id))";
 const statusColours = {
@@ -20,6 +21,8 @@ function Payments() {
     const [payments, setPayments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
+    const [showForm, setShowForm] = useState(false);
+    const [selected, setSelected] = useState(null);
 
     useEffect(() => {
         async function loadData() {
@@ -52,6 +55,12 @@ function Payments() {
     function showMonth(monthsToAdd) {
         setLoading(true);
         setMonth(getMonthStart(month, monthsToAdd));
+        setShowForm(false);
+    }
+
+    function openForm(payment) {
+        setSelected(payment);
+        setShowForm(true);
     }
 
     const families = parents.map((parent) => {
@@ -65,7 +74,8 @@ function Payments() {
             children: [...new Set(names)].join(", "),
             hours: getHours(familyLessons),
             owed: getOwed(familyLessons),
-            paid: getPaid(familyPayments)
+            paid: getPaid(familyPayments),
+            payments: familyPayments
         };
     }).filter((family) => family.owed > 0 || family.paid > 0);
 
@@ -79,7 +89,12 @@ function Payments() {
 
     return (
         <>
-            <h2 className="text-2xl font-bold mb-4">{t("pages.payments")}</h2>
+            <div className="flex items-center justify-between mb-4">
+                <h2 className="text-2xl font-bold">{t("pages.payments")}</h2>
+                <button onClick={() => openForm(null)} className="h-9 px-3 rounded bg-primary text-background text-sm font-bold">
+                    + {t("payments.add")}
+                </button>
+            </div>
 
             <div className="flex items-center justify-between p-2 mb-4 rounded-lg bg-card border border-border">
                 <button disabled={loading} onClick={() => showMonth(-1)} aria-label={t("payments.previousMonth")} className="p-2">
@@ -91,6 +106,17 @@ function Payments() {
                 </button>
             </div>
 
+            {showForm && (
+                <PaymentForm
+                    key={selected?.id ?? "new"}
+                    payment={selected}
+                    parents={parents}
+                    month={month}
+                    onSaved={() => showMonth(0)}
+                    onCancel={() => setShowForm(false)}
+                />
+            )}
+            
             {loading && <p>{t("students.loading")}</p>}
             {hasError && <p className="text-red-500">{t("lessons.failed")}</p>}
 
@@ -118,6 +144,11 @@ function Payments() {
                                 </div>
                                 <p className="text-sm text-muted">{family.hours} {t("payments.hours")} · {family.children}</p>
                                 <p className="text-sm">{t("payments.owed")} ${family.owed} · {t("payments.paid")} ${family.paid}</p>
+                                {family.payments.map((payment) => (
+                                            <button key={payment.id} onClick={() => openForm(payment)} className="block mt-2 text-sm text-primary underline">
+                                                {formatDay(payment.paid_on, i18n.language)} · ${payment.amount} 
+                                            </button>
+                                        ))}
                             </li>
                         ))}
                     </ul>
