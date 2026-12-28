@@ -71,6 +71,7 @@ function LessonRecord({lesson, onSaved}) {
         const {error} = await supabase
             .from("lesson_records")
             .delete()
+            .eq("id", record.id);
             
         if (error) {
             setHasError(true);
@@ -85,15 +86,6 @@ function LessonRecord({lesson, onSaved}) {
     
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex items-center justify-between">
-                {/* <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" checked={record.homework_done}
-                        onChange={(event) => changeRecord("homework_done", event.target.checked)} />
-                    {t("record.done")}
-                </label> */}
-                {isOverdue && <span className="text-sm text-red-500 font-bold">{t("record.overdue")}</span>}
-            </div>
-
             <h3 className="text-lg font-bold">{t("record.title")}</h3>
 
             <div>
@@ -123,11 +115,14 @@ function LessonRecord({lesson, onSaved}) {
                     className={inputClass} />
             </div>
 
-            <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={record.homework_done}
-                    onChange={(event) => changeRecord("homework_done", event.target.checked)} />
-                {t("record.done")}
-            </label>
+            <div className="flex items-center justify-between">
+                <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" checked={record.homework_done}
+                        onChange={(event) => changeRecord("homework_done", event.target.checked)} />
+                    {t("record.done")}
+                </label>
+                {isOverdue && <span className="text-sm text-red-500 font-bold">{t("record.overdue")}</span>}
+            </div>
 
             <div>
                 <label htmlFor="notes" className="text-sm text-muted">{t("record.notes")}</label>
@@ -144,7 +139,7 @@ function LessonRecord({lesson, onSaved}) {
                     {t("students.save")}
                 </button>
                 {record.id && (
-                    <button type="button" onClick={handleDelete} className="flex-1 h-11 rounded bg-red 500/10 text-red-500 font-bold">
+                    <button type="button" onClick={handleDelete} className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold">
                         {t("record.delete")}
                     </button>
                 )}
