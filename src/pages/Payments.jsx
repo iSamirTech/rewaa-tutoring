@@ -1,12 +1,11 @@
 import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
 import {ChevronLeft, ChevronRight} from "lucide-react";
-import {supabase} from "../lib/supabaseClient";
-import {getMonthStart, formatMonth, formatDay, toInputDate} from "../lib/dates";
-import {getHours, getOwed, getPaid, getStatus} from "../lib/payments";
+import {getMonthStart, formatMonth, formatDay} from "../lib/dates";
+import {getStatus} from "../lib/payments";
 import PaymentForm from "../components/PaymentForm";
+import {loadFamilies} from "../lib/families";
 
-const lessonColumns = "id, starts_at, ends_at, enrolments(hourly_price, students(full_name, parent_id))";
 const statusColours = {
     paid: "bg-green-500/10 text-green-600",
     partial: "bg-yellow-500/10 text-yellow-600",
@@ -17,8 +16,7 @@ function Payments() {
     const {t, i18n} = useTranslation();
     const [month, setMonth] = useState(() => getMonthStart(new Date()));
     const [parents, setParents] = useState([]);
-    const [lessons, setLessons] = useState([]);
-    const [payments, setPayments] = useState([]);
+    const [families, setFamilies] = useState([]);
     const [loading, setLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
     const [showForm, setShowForm] = useState(false);
@@ -26,27 +24,11 @@ function Payments() {
 
     useEffect(() => {
         async function loadData() {
-            const parentResult = await supabase
-                .from("profiles")
-                .select("id, full_name")
-                .eq("role", "parent");
+            const result = await loadFamilies(month);
 
-            const lessonResult = await supabase
-                .from("lessons")
-                .select(lessonColumns)
-                .eq("status", "completed")
-                .gte("starts_at", month.toISOString())
-                .lt("starts_at", getMonthStart(month, 1).toISOString());
-
-            const paymentResult = await supabase
-                .from("payments")
-                .select("id, parent_id, amount, paid_on, note")
-                .eq("month", toInputDate(month).slice(0, 7));
-
-            setHasError(Boolean(parentResult.error || lessonResult.error || paymentResult.error));
-            setParents(parentResult.data ?? []);
-            setLessons(lessonResult.data ?? []);
-            setPayments(paymentResult.data ?? []);
+            setHasError(result.hasError);
+            setParents(result.parents);
+            setFamilies(result.families);
             setLoading(false);
         }
         loadData();
@@ -62,22 +44,6 @@ function Payments() {
         setSelected(payment);
         setShowForm(true);
     }
-
-    const families = parents.map((parent) => {
-        const familyLessons = lessons.filter((lesson) => lesson.enrolments.students.parent_id === parent.id);
-        const familyPayments = payments.filter((payment) => payment.parent_id === parent.id);
-        const names = familyLessons.map((lesson) => lesson.enrolments.students.full_name);
-
-        return {
-            id: parent.id,
-            name: parent.full_name,
-            children: [...new Set(names)].join(", "),
-            hours: getHours(familyLessons),
-            owed: getOwed(familyLessons),
-            paid: getPaid(familyPayments),
-            payments: familyPayments
-        };
-    }).filter((family) => family.owed > 0 || family.paid > 0);
 
     const totalOwed = families.reduce((total, family) => total + family.owed, 0);
     const totalPaid = families.reduce((total, family) => total + family.paid, 0);

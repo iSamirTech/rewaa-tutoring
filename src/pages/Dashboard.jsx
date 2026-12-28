@@ -3,7 +3,9 @@ import {useState, useEffect} from "react";
 import {Link} from "react-router-dom";
 import {supabase} from "../lib/supabaseClient";
 import {useAuth} from "../context/AuthContext";
-import {addDays, formatDay, formatTime, isMoreThanOneWeekAgo} from "../lib/dates";
+import {addDays, formatDay, formatTime, isMoreThanOneWeekAgo, getMonthStart} from "../lib/dates";
+import {getStatus} from "../lib/payments";
+import {loadFamilies} from "../lib/families";
 
 const lessonColumns = "id, starts_at, location, enrolments(subject, students(full_name))";
 
@@ -15,6 +17,8 @@ function Dashboard() {
     const [overdue, setOverdue] = useState(0);
     const [loading, setLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
+    const [unpaid, setUnpaid] = useState(0);
+    const isAdmin = profile?.role === "admin";
 
     useEffect(() => {
         async function loadData() {
@@ -56,10 +60,22 @@ function Dashboard() {
         loadData();
     }, []);
 
+    useEffect(() => {
+        async function loadUnpaid() {
+            const result = await loadFamilies(getMonthStart(new Date()));
+            const notPaid = result.families.filter((family) => getStatus(family.owed, family.paid) !== "paid");
+            
+            if (result.hasError) setHasError(true);
+            else setUnpaid(notPaid.length);
+        }
+        if (isAdmin) loadUnpaid();
+    }, [isAdmin]);
+
     const cards = [
         {name: "lessonsToday", count: lessons.length},
         {name: "makeUps", count: makeUps}
     ];
+    if (isAdmin) cards.push({name: "unpaid", count: unpaid});
     if (profile?.role !== "parent") cards.push({name: "overdue", count: overdue});
     if (loading) return <p>{t("students.loading")}</p>;
     if (hasError) return <p className="text-red-500">{t("lessons.failed")}</p>;
