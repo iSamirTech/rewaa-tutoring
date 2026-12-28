@@ -49,3 +49,14 @@ export function isMoreThanOneWeekAgo(date) {
     const oneWeek = 7 * 24 * 60 * 60 * 1000;
     return new Date() - new Date(date) > oneWeek;
 }
+
+export function getMonthStart(date, monthsToAdd = 0) {
+    const day = new Date(date);
+    return new Date(day.getFullYear(), day.getMonth() + monthsToAdd, 1);
+}
+
+export function formatMonth(date, language) {
+    const locale = language === "ar" ? "ar" : "en-GB";
+    return new Date(date).toLocaleDateString(locale, {month: "long", year: "numeric"});
+}
+

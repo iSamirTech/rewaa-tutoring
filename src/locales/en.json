@@ -100,5 +100,19 @@
         "saved": "Saved.",
         "delete": "Delete record",
         "confirmDelete": "Delete this lesson record?"
+    },
+
+    "payments": {
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "received": "Received",
+        "remaining": "Remaining",
+        "owed": "Owed",
+        "hours": "hours",
+        "paid": "Paid",
+        "partial": "Partial",
+        "unpaid": "Unpaid",
+        "empty": "No completed lessons this month.",
+        "rule": "Owed = hours of completed lessons × hourly price"
     }
 }
