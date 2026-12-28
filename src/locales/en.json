@@ -38,7 +38,9 @@
         "cancel": "Cancel",
         "saveFailed": "Could not save. Please try again.",
         "delete": "Delete",
-        "confirmDelete": "Delete this student and all their lessons?"
+        "confirmDelete": "Delete this student and all their lessons?",
+        "parent": "Parent",
+        "noParent": "No parent yet"
     },
 
     "subjects": {

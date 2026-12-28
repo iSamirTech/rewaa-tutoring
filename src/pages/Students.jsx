@@ -41,7 +41,7 @@ function Students() {
         async function loadStudents() {
             const {data, error} = await supabase
                 .from("students")
-                .select("id, full_name, grade, enrolments(subject)")
+                .select("id, full_name, grade, parent_id, enrolments(subject)")
                 .order("full_name");
             
             if (error) setHasError(true);

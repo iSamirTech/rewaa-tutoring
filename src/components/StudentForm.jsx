@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {supabase} from "../lib/supabaseClient";
 
@@ -8,20 +8,35 @@ function StudentForm({student, onSaved, onDeleted, onCancel}) {
     const {t} = useTranslation();
     const [fullName, setFullName] = useState(student?.full_name ?? "");
     const [grade, setGrade] = useState(student?.grade ?? "");
+    const [parentId, setParentId] = useState(student?.parent_id ?? "");
+    const [parents, setParents] = useState([]);
     const [hasError, setHasError] = useState(false);
+
+    useEffect(() => {
+        async function loadParents() {
+            const {data, error} = await supabase
+                .from("profiles")
+                .select("id, full_name")
+                .eq("role", "parent");
+
+            if (error) setHasError(true);
+            else setParents(data);
+        }
+        loadParents();
+    }, []);
 
     async function handleSubmit(event) {
         event.preventDefault();
         setHasError(false);
 
-        const values = {full_name: fullName, grade: Number(grade)};
+        const values = {full_name: fullName, grade: Number(grade), parent_id: parentId || null};
         const table = supabase.from("students");
         const request = student
             ? table.update(values).eq("id", student.id)
             : table.insert(values);
 
         const {data, error} = await request
-            .select("id, full_name, grade, enrolments(subject)")
+            .select("id, full_name, grade, parent_id, enrolments(subject)")
             .single();
 
         if (error) {
@@ -61,6 +76,18 @@ function StudentForm({student, onSaved, onDeleted, onCancel}) {
                 <input type="number" id="grade" min="1" max="12" required value={grade}
                     onChange={(event) => setGrade(event.target.value)}
                     className={inputClass} />
+            </div>
+
+            <div>
+                <label htmlFor="parent">{t("students.parent")}</label>
+                <select id="parent" value={parentId}
+                    onChange={(event) => setParentId(event.target.value)}
+                    className={inputClass}>
+                    <option value="">{t("students.noParent")}</option>
+                    {parents.map((parent) => (
+                        <option key={parent.id} value={parent.id}>{parent.full_name}</option>
+                    ))}
+                </select>
             </div>
 
             {hasError && <p role="alert" className="text-red-500">{t("students.saveFailed")}</p>}
