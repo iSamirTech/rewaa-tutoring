@@ -120,5 +120,15 @@
         "paidOn": "Paid on",
         "note": "Note",
         "confirmDelete": "Delete this payment?"
+    },
+
+    "dashboard": {
+        "hello": "Hello,",
+        "lessonsToday": "Today's lessons",
+        "makeUps": "Make-ups needed",
+        "overdue": "Homework overdue",
+        "unpaid": "Unpaid families",
+        "today": "Today",
+        "empty": "No lessons today."
     }
 }
