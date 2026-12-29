@@ -19,7 +19,7 @@ function NavBar() {
     
     return (
         <nav className="fixed bottom-0 inset-x-0 flex justify-around border-t border-border bg-card
-                    md:static md:flex-col md:justify-start md:w-60 md:min-h-screen md:border-t-0 md:border-e md:p-4 md:gap-2">
+                    md:static md:flex-col md:justify-start md:w-60 md:border-t-0 md:border-e md:p-4 md:gap-2">
             {visibleLinks.map((link) => {
                 const Icon = link.icon;
                 const isTimetable = link.to === "/timetable";
