@@ -1,6 +1,5 @@
 import {describe, expect, test} from "vitest";
 import {getHours, getOwed, getPaid, getStatus} from "./payments";
-import Enrolments from "../components/Enrolments";
 
 const lessons = [
     {starts_at: "2026-12-07T16:00:00", ends_at: "2026-12-07T17:00:00", enrolments: {hourly_price: 20}},
