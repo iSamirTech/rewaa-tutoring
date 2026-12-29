@@ -22,9 +22,9 @@ function App() {
   }, [i18n, i18n.language]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Header />
-      <div className="md:flex">
+      <div className="flex-1 md:flex">
         {userId && <NavBar />}
         <main className="flex-1 p-6 pb-24 md:pb-6">
           <Routes>

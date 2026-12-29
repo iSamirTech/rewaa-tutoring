@@ -108,7 +108,7 @@ function Payments() {
                                         {t("payments." + getStatus(family.owed, family.paid))}
                                     </span>
                                 </div>
-                                <p className="text-sm text-muted">{family.hours} {t("payments.hours")} · {family.children}</p>
+                                <p className="text-sm text-muted">{t("payments.hours", {count: family.hours})} · {family.children}</p>
                                 <p className="text-sm">{t("payments.owed")} ${family.owed} · {t("payments.paid")} ${family.paid}</p>
                                 {family.payments.map((payment) => (
                                             <button key={payment.id} onClick={() => openForm(payment)} className="block mt-2 text-sm text-primary underline">
