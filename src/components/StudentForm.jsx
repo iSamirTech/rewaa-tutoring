@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {supabase} from "../lib/supabaseClient";
+import ConfirmButton from "./ConfirmButton";
 
 const inputClass = "w-full h-11 px-3 rounded bg-background border border-border";
 
@@ -47,7 +48,6 @@ function StudentForm({student, onSaved, onDeleted, onCancel}) {
     }
 
     async function handleDelete() {
-        if (!window.confirm(t("students.confirmDelete"))) return;
         setHasError(false);
 
         const {error} = await supabase
@@ -100,9 +100,8 @@ function StudentForm({student, onSaved, onDeleted, onCancel}) {
                     {t("students.cancel")}
                 </button>
                 {student && (
-                    <button type="button" onClick={handleDelete} className="h-10 px-4 ms-auto rounded bg-red-500/10 text-red-500 font-bold">
-                        {t("students.delete")}
-                    </button>
+                    <ConfirmButton label={t("students.delete")} question={t("students.confirmDelete")} onConfirm={handleDelete}
+                        className="h-10 px-4 ms-auto rounded bg-red-500/10 text-red-500 font-bold" />
                 )}
             </div>
         </form>

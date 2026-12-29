@@ -2,6 +2,7 @@ import {useTranslation} from "react-i18next";
 import {useState, useEffect} from "react";
 import {supabase} from "../lib/supabaseClient";
 import {isMoreThanOneWeekAgo} from "../lib/dates";
+import ConfirmButton from "./ConfirmButton";
 
 const inputClass = "w-full px-3 py-2 rounded bg-card border border-border";
 const emptyRecord = {attendance: "on_time", topic: "", homework: "", homework_done: false, notes: ""};
@@ -65,7 +66,6 @@ function LessonRecord({lesson, onSaved}) {
     }
 
     async function handleDelete() {
-        if (!window.confirm(t("record.confirmDelete"))) return;
         setHasError(false);
 
         const {error} = await supabase
@@ -139,9 +139,8 @@ function LessonRecord({lesson, onSaved}) {
                     {t("students.save")}
                 </button>
                 {record.id && (
-                    <button type="button" onClick={handleDelete} className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold">
-                        {t("record.delete")}
-                    </button>
+                    <ConfirmButton label={t("record.delete")} question={t("record.confirmDelete")} onConfirm={handleDelete}
+                        className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold" />
                 )}
             </div>
         </form>

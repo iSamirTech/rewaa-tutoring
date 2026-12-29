@@ -130,5 +130,9 @@
         "unpaid": "Unpaid families",
         "today": "Today",
         "empty": "No lessons today."
+    },
+
+    "confirm": {
+        "warning": "This can't be undone."
     }
 }

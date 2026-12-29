@@ -7,6 +7,7 @@ import {ArrowLeft} from "lucide-react";
 import {useAuth} from "../context/AuthContext";
 import LessonForm from "../components/LessonForm";
 import LessonRecord from "../components/LessonRecord";
+import ConfirmButton from "../components/ConfirmButton";
 
 const columns = "id, enrolment_id, starts_at, ends_at, location, status, enrolments(subject, students(full_name), profiles(full_name))";
 
@@ -52,8 +53,6 @@ function LessonDetails() {
     }
 
     async function handleDelete() {
-        if (!window.confirm(t("lessons.confirmDelete"))) return;
-
         const {error} = await supabase
             .from("lessons")
             .delete()
@@ -103,9 +102,8 @@ function LessonDetails() {
                     <button onClick={handlePostpone} className="flex-1 h-11 rounded bg-primary text-background font-bold">
                         {t("lessons.postpone")}
                     </button>
-                    <button onClick={handleDelete} className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold">
-                        {t("students.delete")}
-                    </button>
+                    <ConfirmButton label={t("students.delete")} question={t("lessons.confirmDelete")} onConfirm={handleDelete}
+                        className="flex-1 h-11 rounded bg-red-500/10 text-red-500 font-bold" />
                 </div>
             )}
 

@@ -2,6 +2,7 @@ import {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {Trash2} from "lucide-react";
 import {supabase} from "../lib/supabaseClient";
+import ConfirmButton from "./ConfirmButton";
 
 const inputClass = "w-full h-11 px-3 rounded bg-background border border-border";
 const columns = "id, subject, hourly_price, profiles(full_name)";
@@ -61,7 +62,6 @@ function Enrolments({studentId, onChange}) {
     }
 
     async function handleDelete(id) {
-        if (!window.confirm(t("enrolments.confirmDelete"))) return;
         setHasError(false);
 
         const {error} = await supabase
@@ -86,9 +86,8 @@ function Enrolments({studentId, onChange}) {
                         <span>
                             {t("subjects." + enrolment.subject)} · {enrolment.profiles.full_name} · ${enrolment.hourly_price}
                         </span>
-                        <button onClick={() => handleDelete(enrolment.id)} aria-label={t("students.delete")} className="p-2 text-red-500">
-                            <Trash2 size={18} />
-                        </button>
+                        <ConfirmButton label={<Trash2 size={18} aria-label={t("students.delete")} />} question={t("enrolments.confirmDelete")}
+                            onConfirm={() => handleDelete(enrolment.id)} className="p-2 text-red-500" />
                     </li>
                 ))}
             </ul>
