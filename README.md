@@ -1,16 +1,47 @@
-# React + Vite
+# Rewaa Tutoring
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for a small home tutoring service. It replaces a paper timetable and WhatsApp messages.
 
-Currently, two official plugins are available:
+Live app: https://rewaa-tutoring.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Weekly timetable: book, move, postpone and delete lessons
+- Lesson records: attendance, topic, homework and notes
+- Students, subjects and prices
+- Monthly payments for each family
+- Three roles: admin, teacher and parent
+- Arabic and English, light and dark mode
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+React, Vite, Tailwind CSS, React Router, i18next, Supabase and Radix UI
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it on your computer
+
+1. Install the libraries:
+
+   ```
+   npm install
+   ```
+
+2. Create a file named `.env` with your own Supabase values:
+
+   ```
+   VITE_SUPABASE_URL=
+   VITE_SUPABASE_PUBLISHABLE_KEY=
+   ```
+
+3. Start the app:
+
+   ```
+   npm run dev
+   ```
+
+## Tests
+
+```
+npm test
+```
+
+The database rules are in `supabase/policies.sql`.
