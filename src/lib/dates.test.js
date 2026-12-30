@@ -15,6 +15,11 @@ describe("getMonday", () => {
         const monday = getMonday(new Date("2026-12-30T12:00:00"));
         expect(monday).toEqual(new Date("2026-12-28T00:00:00"));
     });
+
+    test("counts Sunday as the last day of the week", () => {
+        const monday = getMonday(new Date("2027-01-03T12:00:00"));
+        expect(monday).toEqual(new Date("2026-12-28T00:00:00"));
+    });
 });
 
 describe("isMoreThanOneDayAway", () => {
@@ -28,7 +33,7 @@ describe("isMoreThanOneDayAway", () => {
 });
 
 describe("isMoreThanOneWeekAgo", () => {
-    test("showes homework as overdue after 8 days", () => {
+    test("shows homework as overdue after 8 days", () => {
         expect(isMoreThanOneWeekAgo("2026-12-22T12:00:00")).toBe(true);
     });
 

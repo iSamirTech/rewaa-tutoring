@@ -1,5 +1,5 @@
--- WARNING: This schema is for context only and is not meant to be run.
--- Table order and constraints may not be valid for execution.
+-- Tables of the Rewaa database from Supabase
+-- The app is already using the online database so this file is only for reference
 
 CREATE TABLE public.profiles (
   id uuid NOT NULL,
